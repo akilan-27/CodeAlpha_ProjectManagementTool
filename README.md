@@ -26,6 +26,10 @@ npm install
 Copy `.env.example` to `.env`. In Windows PowerShell use `Copy-Item .env.example .env`. In macOS or Linux use `cp .env.example .env`. Local development works with the example settings.
 
 ```sh
+npm install-scripts approve better-sqlite3
+npm rebuild better-sqlite3
+copy .env.example .env
+
 npm run seed
 npm test
 npm start
