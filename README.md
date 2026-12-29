@@ -148,15 +148,4 @@ Run `npm test` for eleven integration tests. The suite exercises all 17 API oper
 
 This app runs as a single server with local SQLite storage. Before public hosting, use a fresh database without demo logins, HTTPS, persistent storage and a reverse proxy that preserves the Host header and forwards WebSocket upgrades. Production requires a private random signing secret of at least 32 bytes. Create one locally using `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`. Keep the secret and `.env` outside source control.
 
-## Two-minute LinkedIn video walkthrough script
-
-| Time | Show | Suggested narration |
-| --- | --- | --- |
-| 0:00–0:15 | Dashboard | “Waypoint is my third full-stack project for CodeAlpha. The dashboard shows each project, its members and how much work the team has finished.” |
-| 0:15–0:35 | Two browser windows | “I’ll create a project as Maya and invite Arun using his registered email. Arun receives a notification immediately and can open the new board from his inbox.” |
-| 0:35–0:55 | Task editor | “I’ll create a task, set a due date and priority, and assign it to Arun. He can filter the board to his assignments and open the full description.” |
-| 0:55–1:15 | Discussion and drag-and-drop | “Both teammates can see new comments as they arrive. When Arun moves the card to review, Maya’s board changes too. This avoids refreshing the page to check progress.” |
-| 1:15–1:40 | Socket and database code | “Express checks membership before someone can join a project room. SQLite saves the change, then Socket.IO tells the other members to refresh that board. Personal notifications go to the relevant user.” |
-| 1:40–2:00 | Test output and repository | “The tests check assignment, comments, real-time updates and permission boundaries. I’ve included the setup steps, demo accounts and API documentation in my public CodeAlpha_ProjectManagementTool repository.” |
-
 Tag **@CodeAlpha** and include the [GitHub link](https://github.com/akilan-27/CodeAlpha_ProjectManagementTool) when sharing the recording. Keep credentials and private files out of the video.
