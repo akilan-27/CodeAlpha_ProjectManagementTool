@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects · Waypoint</title>
+    <meta
+      name="description"
+      content="Organize projects, assign tasks and follow team discussions on live Kanban boards."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/api.js"></script>
+    <script defer src="/socket.io/socket.io.js"></script>
+    <script defer src="/js/realtime.js"></script>
+    <script defer src="/js/dashboard.js"></script>
+  </head>
+  <body data-page="index">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="shell row spread" id="bar"></div></header>
+    <main id="main" class="shell">
+      <div class="empty" role="status">Loading projects…</div>
+      <noscript>Enable JavaScript to use Waypoint.</noscript>
+    </main>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
