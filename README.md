@@ -148,4 +148,4 @@ Run `npm test` for eleven integration tests. The suite exercises all 17 API oper
 
 This app runs as a single server with local SQLite storage. Before public hosting, use a fresh database without demo logins, HTTPS, persistent storage and a reverse proxy that preserves the Host header and forwards WebSocket upgrades. Production requires a private random signing secret of at least 32 bytes. Create one locally using `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"`. Keep the secret and `.env` outside source control.
 
-Tag **@CodeAlpha** and include the [GitHub link](https://github.com/akilan-27/CodeAlpha_ProjectManagementTool) when sharing the recording. Keep credentials and private files out of the video.
+Tag **@CodeAlpha** and include the [GitHub link](https://github.com/akilan-27/CodeAlpha_ProjectManagementTool)
