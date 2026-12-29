@@ -43,7 +43,10 @@ export function broadcast(db, io, projectId, event, data, notes = []) {
   const members = db
     .prepare('SELECT user_id FROM project_members WHERE project_id=?')
     .all(projectId);
-  for (const { user_id } of members)
-    io.to('user:' + user_id).emit('dashboard:changed', { projectId });
+  for (const { user_id } of members) {
+    const personal = io.to('user:' + user_id);
+    personal.emit('dashboard:changed', { projectId });
+    if (event === 'task:deleted') personal.emit('notification:removed');
+  }
   for (const note of notes) io.to('user:' + note.user_id).emit('notification:new', note);
 }

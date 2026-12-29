@@ -75,7 +75,7 @@ Each connection joins a personal `user:<userId>` room. The browser emits `projec
 | `member:added` | Project | Refresh team members and assignment choices |
 | `task:created`, `task:updated`, `task:deleted` | Project | Refresh cards, stages, progress and task counts |
 | `comment:added` | Project | Refresh the card count and open discussion |
-| `notification:new`, `notification:read` | Individual | Update the notification list and unread badge |
+| `notification:new`, `notification:read`, `notification:removed` | Individual | Update the notification list and unread badge |
 | `dashboard:changed` | Affected members | Refresh project summaries |
 | `project:deleted` | Project | Return viewers to the dashboard |
 
@@ -136,7 +136,7 @@ Use an assignee ID from the board's members or `null` for unassigned. Allowed st
 
 ## Verification and configuration
 
-Run `npm test` for ten integration tests. The suite exercises all 17 API operations, all four pages, membership checks, stale edits, logout, cross-account notification access and Socket.IO traffic between multiple clients.
+Run `npm test` for eleven integration tests. The suite exercises all 17 API operations, all four pages, membership checks, stale edits, logout, cross-account notification access and Socket.IO traffic between multiple clients.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |

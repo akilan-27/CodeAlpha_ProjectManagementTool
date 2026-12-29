@@ -68,6 +68,7 @@ function connect(refresh, projectId, onEvent) {
     if (!modal.open) toast(note.message);
   });
   socket.on('notification:read', updateNotes);
+  socket.on('notification:removed', updateNotes);
   if (!projectId) socket.on('dashboard:changed', reload);
   else {
     socket.on('project:deleted', () => location.replace('/'));
@@ -81,7 +82,6 @@ function connect(refresh, projectId, onEvent) {
       socket.on(name, (data) => {
         if (data.projectId !== projectId) return;
         onEvent(name, data).catch(report);
-        if (name === 'task:deleted') updateNotes();
       });
     }
   }

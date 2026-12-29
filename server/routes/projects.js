@@ -72,7 +72,11 @@ export function projectsRoutes(db, io) {
     db.prepare('DELETE FROM projects WHERE id=?').run(id);
     io.to('project:' + id).emit('project:deleted', { projectId: id });
     io.in('project:' + id).socketsLeave('project:' + id);
-    for (const u of team) io.to('user:' + u.id).emit('dashboard:changed', { projectId: id });
+    for (const u of team) {
+      const personal = io.to('user:' + u.id);
+      personal.emit('dashboard:changed', { projectId: id });
+      personal.emit('notification:removed');
+    }
     res.json({ ok: true });
   });
   router.post('/:id/members', (req, res) => {

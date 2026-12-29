@@ -1,4 +1,5 @@
 import { test, before, after } from 'node:test';
+import { numberId, textField } from '../server/middleware/errorHandler.js';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -253,11 +254,16 @@ test(
     );
     await b('notifications/read-all', 'PATCH', {});
     assert.equal((await b('notifications')).unreadCount, 0);
+    const cleared = event(second, 'notification:removed');
     const removed = event(first, 'task:deleted');
     await b(taskPath, 'DELETE');
     assert.equal((await removed).taskId, task.id);
+    await cleared;
+    assert.ok(!(await b('notifications')).notifications.some((n) => n.task_id === task.id));
+    const deleted = event(second, 'notification:removed');
     assert.equal((await a(path)).project.tasks.length, 0);
     await a(path, 'DELETE');
+    await deleted;
     await b(path, 'GET', undefined, 404);
     await joinRoom(third, project.id);
     assert.deepEqual(leaks, []);
@@ -291,4 +297,16 @@ test('logout disconnects the active socket and blocks a revoked session', async 
   const error = event(revoked, 'connect_error');
   revoked.connect();
   assert.match((await error).message, /Sign in/);
+});
+
+test('reject ambiguous IDs and malformed optional text without losing omitted defaults', () => {
+  for (const value of ['1e1', '0x10', '1.0', [1], true, {}, 0, -1]) {
+    assert.throws(() => numberId(value), { status: 400 });
+  }
+  assert.equal(numberId('12'), 12);
+  assert.equal(textField(undefined, 'Note', 80, 0), '');
+  assert.equal(textField('  ok  ', 'Note', 80, 0), 'ok');
+  for (const value of [[], {}, false, 0, null]) {
+    assert.throws(() => textField(value, 'Note', 80, 0), { status: 400 });
+  }
 });
